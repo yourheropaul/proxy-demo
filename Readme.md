@@ -6,7 +6,7 @@ This is a demo of an HTTP proxy (think [HAProxy](https://www.haproxy.org/) with 
 
 ## Context
 
-The proxy was used to serve various HTTP experiences in a hosting company. Lots of different people were building all sorts of things, and the documentation included in this repository was an internal resource that explains how the proxy is used and how to configure it.
+The proxy was used to serve various HTTP experiences in a hosting company. Lots of different people were building all sorts of things, and the documentation included in this repository was an internal resource that explained how the proxy is used and how to configure it.
 
 Many proxy features have been removed for this demo, leaving a skeleton of the application. That's okay; there's enough to be interesting.
 
