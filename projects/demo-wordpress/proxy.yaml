@@ -1,0 +1,20 @@
+server:
+  port: 4000
+  healthcheck_port: 4001
+
+log:
+  verbosity: "trace"
+
+key-value-stores:
+  - id: default
+    type: redis
+    url: "redis://proxy-http-cache:6379"
+
+proxy:
+  http:
+    - methods: ["GET", "POST"]
+      match: "/{path...}"
+      origin: "http://wordpress:80/{path}{query}"
+      cache:
+        key-value-store: default
+        ttl: 300s

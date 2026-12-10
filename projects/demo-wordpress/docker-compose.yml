@@ -1,0 +1,60 @@
+name: "wordpress-demo"
+
+services:
+  proxy:
+    build:
+      dockerfile: ./services/proxy/Dockerfile
+      context: .
+    volumes:
+      - ./projects/demo-wordpress:/demo
+    command: "/demo/proxy.yaml"
+    ports:
+      - 4000:4000
+      - 4001:4001
+
+  proxy-http-cache:
+    image: redis
+
+  proxy-http-cache-admin:
+    hostname: redis-commander
+    image: rediscommander/redis-commander:latest
+    restart: always
+    environment:
+      - REDIS_HOSTS=local:proxy-http-cache:6379
+    ports:
+      - "5081:8081"
+    depends_on:
+      - proxy-http-cache
+
+  db:
+    image: mariadb:10.6.4-focal
+    command: "--default-authentication-plugin=mysql_native_password"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=somewordpress
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=wordpress
+      - MYSQL_PASSWORD=wordpress
+    expose:
+      - 3306
+      - 33060
+
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - 80:80
+    restart: always
+    environment:
+      - WORDPRESS_DB_HOST=db
+      - WORDPRESS_DB_USER=wordpress
+      - WORDPRESS_DB_PASSWORD=wordpress
+      - WORDPRESS_DB_NAME=wordpress
+      - WORDPRESS_SITEURL=localhost:4000
+
+volumes:
+  db_data:
+  wp_data:

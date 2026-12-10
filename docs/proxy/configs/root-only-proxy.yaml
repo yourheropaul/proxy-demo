@@ -1,0 +1,5 @@
+proxy:
+  http:
+    - methods: [GET]
+      match: /
+      origin: http://origin.from.basic-origin.yaml

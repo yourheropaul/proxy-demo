@@ -1,0 +1,19 @@
+version: "2"
+linters:
+  exclusions:
+    rules:
+      - linters:
+          - staticcheck
+        text: "ST1001"
+      - linters:
+          - errcheck
+        text: "Close"
+      - linters:
+          - errcheck
+        text: "Fprintln"
+      - linters:
+          - errcheck
+        text: "Fprintf"
+      - linters:
+          - errcheck
+        text: "Flush"

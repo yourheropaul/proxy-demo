@@ -1,0 +1,12 @@
+projects:
+  - name: "demo-chat"
+    path: "projects/demo-chat"
+
+  - name: "demo-wordpress"
+    path: "projects/demo-wordpress"
+
+  - name: "docs"
+    path: "projects/docs"
+
+  - name: "proxy-dev"
+    path: "projects/proxy-dev"

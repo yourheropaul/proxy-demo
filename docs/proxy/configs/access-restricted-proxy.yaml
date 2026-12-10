@@ -1,0 +1,44 @@
+email-senders:
+  - id: mailgun
+    type: mailgun
+    mailgun:
+      from-name: Proxy
+      from-address: proxy@yhp.services
+      api-key: some-api-key
+
+token-generators:
+  - id: one-week
+    ttl: 168h
+    private_key: |
+      -----BEGIN EC PRIVATE KEY-----
+      MIGkAgEBBDBpLDaaoC7Dy2OaW0xOHi+ereK6nRULWz0qY0kW8sfHf9yBybu5a8sd
+      lL8sK8e8EICgBwYFK4EEACKhZANiAAT03K6aXX5yCmDmpYXQOFxTgPqyn/Cnj2xZ
+      YoJ+06yimt6yzRm53dA1DK4XJwwRP9n15m8Db8advXRSd3ZtpUJjJ4KtF48SDR1J
+      rgFh4126mMKmneQMlZlUxur+W4Mx3Pk=
+      -----END EC PRIVATE KEY-----
+
+access-groups:
+  - id: yhp-engineers
+    individuals:
+      - p@yhp.io
+    domains:
+      - yhp.tech
+      - icloud.com
+      - mac.com
+      - innovation.supply
+      - yahoo.com
+      - gmail.com
+
+auth-methods:
+  - id: demo-auth-method
+    type: email-confirmation # This is the only suppored type
+    email-sender: mailgun
+    token-generator: one-week
+    access-groups: [yhp-engineers]
+
+proxy:
+  http:
+    - methods: [GET]
+      match: /{path...}
+      origin: http://origin.from.basic-origin.yaml/{path}{query}
+      auth-method: demo-auth-method

@@ -1,0 +1,19 @@
+name: "basic"
+
+endpoints:
+  - method: GET
+    path: /users/123
+    response:
+      status: 200
+      headers:
+        Content-Type: application/json
+      body: |
+        {
+          "id": 123,
+          "name": "Alice"
+        }
+
+  - method: GET
+    path: /
+    response:
+      body: Hello world

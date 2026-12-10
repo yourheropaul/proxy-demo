@@ -1,0 +1,11 @@
+version: "0.5"
+
+processes:
+  proxy:
+    command: "air -c projects/docs/proxy-air.toml"
+
+  zensical:
+    command: "docker run --rm -p 8000:8000 -v ${PWD}:/docs zensical/zensical"
+
+  tryitout:
+    command: "air -c projects/docs/tryitout-air.toml"

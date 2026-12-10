@@ -1,0 +1,16 @@
+server:
+  port: 4000
+  healthcheck_port: 4001
+
+log:
+  verbosity: "trace"
+
+proxy:
+  http:
+    - methods: ["GET", "POST"]
+      match: "/{path...}"
+      origin: "http://next-app:3000/{path}{query}"
+
+  websocket:
+    - path: "/chat/api/ws"
+      origin: "ws://chat-api:4000/api/ws"

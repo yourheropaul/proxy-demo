@@ -1,0 +1,3 @@
+key-value-stores:
+  - id: default # used to reference the store in other config
+    type: memory

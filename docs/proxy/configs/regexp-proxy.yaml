@@ -1,0 +1,5 @@
+proxy:
+  http:
+    - methods: [GET]
+      match: /((profiles?)|(users?))/{path...}
+      origin: http://origin.from.basic-origin.yaml/users/{path}{query}

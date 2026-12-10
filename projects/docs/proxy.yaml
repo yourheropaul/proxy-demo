@@ -1,0 +1,17 @@
+server:
+  port: 8001
+  healthcheck_port: 8002
+
+proxy:
+  http:
+    - methods: [GET, POST]
+      match: "/tryitout/p/{port}/?{path...}"
+      origin: "http://localhost:{port}/{path}{query}"
+
+    - methods: [GET, POST]
+      match: "/tryitout/{path...}"
+      origin: "http://localhost:8003/{path}"
+
+    - methods: [GET]
+      match: /{path...}
+      origin: http://localhost:8000/{path}{query}

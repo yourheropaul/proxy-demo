@@ -1,0 +1,13 @@
+name: "comments"
+
+endpoints:
+  - method: GET
+    path: /users/123/comments
+    response:
+      headers:
+        Content-Type: application/json
+      body: |
+        [
+          "This is great",
+          "How do I get one of those?"
+        ]

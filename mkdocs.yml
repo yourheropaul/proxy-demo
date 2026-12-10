@@ -1,0 +1,64 @@
+site_name: HTTP proxy
+site_url: http://localhost:8000
+site_dir: dist/site
+
+theme:
+  features:
+    - content.code.select
+    - navigation.footer
+  logo: images/yhp.svg
+  favicon: images/yhp.svg
+
+extra:
+  generator: false
+
+docs_dir: docs
+
+plugins:
+  - search
+  - minify:
+      minify_html: true
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - admonition
+  - pymdownx.snippets
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.blocks.admonition
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tilde
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11.7.0/dist/mermaid.min.js
+  - js/tryitout.js
+
+extra_css:
+  - css/tryitout.css
+
+nav:
+  - index.md
+  - proxy/usage.md
+  - proxy/routing-web-traffic.md
+  - proxy/key-value-stores.md
+  - proxy/caching-web-requests.md
+  - proxy/security-and-privacy.md

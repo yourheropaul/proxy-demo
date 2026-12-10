@@ -1,0 +1,34 @@
+th.tryitout {
+  display: flex;
+  align-items: anchor-center;
+  justify-content: space-between;
+}
+
+div.tryitout {
+  display: grid;
+  gap: 0;
+  grid-template:
+    "title tryitout"
+    "body body";
+
+  grid-template-columns: auto 1fr;
+
+  span.filename {
+    margin-top: 0 !important;
+  }
+
+  a {
+    align-self: center;
+    justify-self: end;
+  }
+
+  pre {
+    grid-area: body;
+    margin-top: 0;
+  }
+}
+
+.md-typeset pre code,
+.linenos {
+  border-top-left-radius: 0 !important;
+}

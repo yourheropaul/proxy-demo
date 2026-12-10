@@ -1,0 +1,56 @@
+server:
+  port: 3333
+  healthcheck_port: 3334
+
+log:
+  verbosity: trace
+
+key-value-stores:
+  - id: default
+    type: memory
+
+token-generators:
+  - id: one-week
+    ttl: 168h
+    private_key: |
+      -----BEGIN EC PRIVATE KEY-----
+      MIGkAgEBBDDt0EUrS8isup5KLcVFsSpc7iJeZaKvRyBrnPiMG75mDCbHUAWXaUo0
+      rNgp9CsIEkWgBwYFK4EEACKhZANiAAS9bCa/0JViuktMj74HVzMBsZGddN9GcZCD
+      on9nfNYhrKWa3aCMYSoZnraySMVdBdKXFiUxQ+vbUENDTH86NVyEWY04zFJF10kh
+      OwMmc3Iziur/C++ATAAXzonpktvRBc8=
+      -----END EC PRIVATE KEY-----
+
+email-senders:
+  - id: mailgun
+    mailgun:
+      from-name: Proxy
+      from-address: proxy@yhp.services
+      api-key: fake-key
+
+access-groups:
+  - id: yhp-engineers
+    individuals:
+      - p@yhp.io
+    domains:
+      - yhp.tech
+
+auth-methods:
+  - id: magic-link
+    type: email-confirmation
+    token-generator: one-week
+    email-sender: mailgun
+    access-groups: [yhp-engineers]
+
+proxy:
+  http:
+    - methods: [GET]
+      match: /a
+      origin: https://google.com
+      cache:
+        key-value-store: default
+        ttl: 60s
+
+    - methods: [GET]
+      match: /b
+      origin: https://google.com
+      auth-method: magic-link

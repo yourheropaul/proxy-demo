@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.14.2/.schema/devbox.schema.json",
+  "packages": [
+    "golangci-lint@latest",
+    "atlas@latest",
+    "process-compose@latest",
+    "air@latest",
+    "go@1.25.5",
+    "zensical@latest"
+  ],
+  "shell": {
+    "init_hook": [],
+    "scripts": {
+      "test": ["make lint test"]
+    }
+  }
+}

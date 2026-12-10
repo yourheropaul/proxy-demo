@@ -1,0 +1,31 @@
+name: "chat-demo"
+
+services:
+  proxy:
+    build:
+      dockerfile: ./services/proxy/Dockerfile
+      context: .
+    volumes:
+      - ./projects/demo-chat:/demo
+    command: "/demo/proxy.yaml"
+    ports:
+      - 4000:4000
+      - 4001:4001
+
+  next-app:
+    container_name: next-app
+    build:
+      context: ./projects/demo-chat/next-app
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./projects/demo-chat/next-app/src:/app/src
+      - ./projects/demo-chat/next-app/public:/app/public
+    restart: always
+
+  chat-api:
+    build:
+      dockerfile: ./projects/demo-chat/chat-api/Dockerfile
+      context: .
+    ports:
+      - 5000:4000
+      - 5001:4001

@@ -1,0 +1,5 @@
+proxy:
+  http:
+    - methods: [GET]
+      match: /comments/{user_id}
+      origin: http://origin.from.comments-origin.yaml/users/{user_id}/comments
