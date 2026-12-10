@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a demo of an HTTP proxy (think [HAProxy](https://www.haproxy.org/) with client-specific features) rudely extracted from an old and now-unused client repository. The intention here is to demo some code and explain its value.
+This is a demo of an HTTP proxy (think [HAProxy](https://www.haproxy.org/) with client-specific features) rudely extracted from an old and now-unused client monorepo. The intention here is to demo some code and explain its value.
 
 ## Context
 
