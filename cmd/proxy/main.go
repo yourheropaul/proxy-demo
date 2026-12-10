@@ -69,8 +69,6 @@ func main() {
 	)
 	defer serverShutdown()
 
-	fmt.Println("!", cfg.PortString())
-
 	_, healthShutdown := runtime.RequireHTTPServer(
 		logger,
 		"health check",
