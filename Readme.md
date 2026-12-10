@@ -6,7 +6,7 @@ This is a demo of an HTTP proxy (think [HAProxy](https://www.haproxy.org/) with 
 
 ## Context
 
-The proxy was intended to be used to serve various HTTP experiences in a hosting company. Lots of different people would be building all sorts of things, and the documentation you're reading would be an internal resource that explains how the proxy is used and how to configure it.
+The proxy was used to serve various HTTP experiences in a hosting company. Lots of different people were building all sorts of things, and the documentation you're reading was an internal resource that explains how the proxy is used and how to configure it.
 
 Many proxy features have been removed for this demo, leaving a skeleton of the application. That's okay; there's enough to be interesting.
 
@@ -48,9 +48,9 @@ func iMakeAGETRequestTo(
 
 which is executed by the test runner. The arguments to the function represent things in the runner context's world &mdash; in the example above, `log` and `args` are test meta-functionality, but `proxy` is an effective object that does things. 
 
-If an argument doesn't exist yet in the graph, it will be created (unless there's some technical reason why it can't be -- maybe it's an interface and there's no way to know what the underlying type should be).
+If an argument doesn't exist yet in the graph, it will be created (unless there's some technical reason why it can't be &mdash; maybe it's an interface and there's no way to know what the underlying type should be).
 
-The step function may return any number of values and an optional `error` -- these values are added to the graph and are accessible to subsequent step functions, so graph composition becomes a fairly painless, functional affair.
+The step function may return any number of values and an optional `error` &mdash; these values are added to the graph and are accessible to subsequent step functions, so graph composition becomes a fairly painless, functional affair.
 
 All the tests are derived from user stories in the documentation (see below) which gives the application a pleasing and robust frame.
 
